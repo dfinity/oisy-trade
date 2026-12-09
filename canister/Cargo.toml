@@ -1,6 +1,6 @@
 [package]
 name = "oisy_trade_canister"
-version = "0.4.0"
+version = "0.4.1"
 description = "OISY TRADE canister on the Internet Computer."
 authors.workspace = true
 edition.workspace = true

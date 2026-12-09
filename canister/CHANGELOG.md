@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-09
+
+### Added
+
+- Support ICRC-21 consent messages ([#272](https://github.com/dfinity/oisy-trade/pull/272))
+
+### Changed
+
+- Bump candid from 0.10.35 to 0.10.38 ([#264](https://github.com/dfinity/oisy-trade/pull/264))
+- DEFI-3064: propose ckUSDC/ckUSDT and ckSOL/ckUSDT listings ([#269](https://github.com/dfinity/oisy-trade/pull/269))
+- Range-check untrusted amounts without copying them ([#242](https://github.com/dfinity/oisy-trade/pull/242))
+- Write-back cache for settling-event balance updates ([#218](https://github.com/dfinity/oisy-trade/pull/218))
+
+[0.4.1]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.4.0..oisy_trade_canister-v0.4.1
+
 ## [Unreleased]
 
 ## [0.4.0] - 2026-08-14
