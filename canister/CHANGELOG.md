@@ -5,22 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.1] - 2026-12-09
+## [Unreleased]
+
+## [0.5.0] - 2026-12-09
+
+This release adds ICRC-21 consent messages. The Candid interface only gains endpoints and types and the persisted state is unchanged, so an upgrade from 0.4.0 needs no migration and no client change.
 
 ### Added
 
-- Support ICRC-21 consent messages ([#272](https://github.com/dfinity/oisy-trade/pull/272))
+- ICRC-21 consent messages: `icrc21_canister_call_consent_message` returns a human-readable description of a `deposit`, `withdraw`, `add_limit_order`, `cancel_limit_order`, `add_trading_account` or `remove_trading_account` call, for wallets to show before the user signs it, in both the generic and the fields display formats. Token symbols and decimals come from the registered trading pairs; a call referring to an unknown pair or token is rejected with `UnsupportedCanisterCall`. `icrc10_supported_standards` lists ICRC-10 and ICRC-21 ([#272](https://github.com/dfinity/oisy-trade/pull/272))
 
 ### Changed
 
-- Bump candid from 0.10.35 to 0.10.38 ([#264](https://github.com/dfinity/oisy-trade/pull/264))
-- DEFI-3064: propose ckUSDC/ckUSDT and ckSOL/ckUSDT listings ([#269](https://github.com/dfinity/oisy-trade/pull/269))
+- Settling applies balance updates through a write-back cache, so each balance touched by a settling event is read from and written to stable memory at most once, which reduces the instruction cost of large settlements. Accounting is unchanged ([#218](https://github.com/dfinity/oisy-trade/pull/218))
 - Range-check untrusted amounts without copying them ([#242](https://github.com/dfinity/oisy-trade/pull/242))
-- Write-back cache for settling-event balance updates ([#218](https://github.com/dfinity/oisy-trade/pull/218))
+- Bump candid to 0.10.38, ic-cdk to 0.20.3, serde_json to 1.0.154 and askama to 0.16.1 ([#264](https://github.com/dfinity/oisy-trade/pull/264), [#260](https://github.com/dfinity/oisy-trade/pull/260), [#266](https://github.com/dfinity/oisy-trade/pull/266), [#257](https://github.com/dfinity/oisy-trade/pull/257))
 
-[0.4.1]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.4.0..oisy_trade_canister-v0.4.1
-
-## [Unreleased]
 
 ## [0.4.0] - 2026-08-14
 
@@ -97,6 +97,7 @@ migration and no client change (see *Changed*).
 - Guard concurrent deposits and withdrawals per (caller, token) ([#78](https://github.com/dfinity/oisy-trade/pull/78))
 - Surface trading-pair fee rates in `get_events` ([#134](https://github.com/dfinity/oisy-trade/pull/134))
 
+[0.5.0]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.4.0..oisy_trade_canister-v0.5.0
 [0.4.0]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.3.0..oisy_trade_canister-v0.4.0
 [0.3.0]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.2.0..oisy_trade_canister-v0.3.0
 [0.2.0]: https://github.com/dfinity/oisy-trade/compare/oisy_trade_canister-v0.1.0..oisy_trade_canister-v0.2.0
