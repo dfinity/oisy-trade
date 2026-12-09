@@ -395,7 +395,8 @@ fn build_withdraw_message(
              Withdraw {symbol} from your free OISY TRADE balance to your wallet.\n\n\
              **Amount:** `{amount}`\n\n\
              **Fees:** The {symbol} ledger transfer fee is deducted from the amount, so you \
-             receive the amount minus the fee.",
+             receive the amount minus the fee. If the amount does not exceed the fee, the \
+             withdrawal fails and your balance is unchanged.",
             amount = format_token_amount(amount, token),
         )),
         DisplayMessageType::FieldsDisplay => ConsentMessage::FieldsDisplayMessage(FieldsDisplay {
@@ -432,8 +433,9 @@ fn build_add_limit_order_message(
                     "The order stays in the order book until it is filled or canceled."
                 }
                 order::TimeInForce::FillOrKill => {
-                    "When the order is matched, it must be filled in full, otherwise it \
-                     expires without any trade."
+                    "The order is matched against the order book once, shortly after it is \
+                     placed. If it cannot be filled in full at that point, it expires without \
+                     any trade and its reserved funds are released."
                 }
             };
             ConsentMessage::GenericDisplayMessage(format!(

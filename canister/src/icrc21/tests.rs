@@ -371,7 +371,8 @@ mod withdraw {
              Withdraw ICP from your free OISY TRADE balance to your wallet.\n\n\
              **Amount:** `0.25 ICP`\n\n\
              **Fees:** The ICP ledger transfer fee is deducted from the amount, so you \
-             receive the amount minus the fee."
+             receive the amount minus the fee. If the amount does not exceed the fee, the \
+             withdrawal fails and your balance is unchanged."
         );
     }
 
@@ -475,8 +476,9 @@ mod add_limit_order {
              Locked from the account's free OISY TRADE balance while the order is open; any \
              amount not spent is released back to it.\n\n\
              **Time in force:** `Fill or kill`\n\
-             When the order is matched, it must be filled in full, otherwise it \
-             expires without any trade.\n\n\
+             The order is matched against the order book once, shortly after it is \
+             placed. If it cannot be filled in full at that point, it expires without \
+             any trade and its reserved funds are released.\n\n\
              **Trading fee:** `0.2% taker`\n\
              Deducted from the ckUSDT the account receives, rounded up on each fill."
         );
